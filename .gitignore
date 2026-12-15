@@ -1,0 +1,14 @@
+.build/
+.swiftpm/
+.DS_Store
+.idea/
+.vscode/
+.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.zip
+*.pfx
+*.p12
+*.mobileprovision

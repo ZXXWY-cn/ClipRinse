@@ -1,0 +1,37 @@
+[
+  {"breaks":0,"expected":"","extra":"","input":"","keys":0,"links":true,"mode":"compact","plain":true,"rich":false},
+  {"breaks":0,"expected":" \n\n\t","extra":"","input":" \n\n\t","keys":0,"links":true,"mode":"compact","plain":true,"rich":false},
+  {"breaks":0,"expected":"格式","extra":"","input":"格式","keys":0,"links":true,"mode":"compact","plain":true,"rich":true},
+  {"breaks":5,"expected":"  a\n\n  b","extra":"","input":"\n\n  a\n\n  \n\n  b\n","keys":0,"links":true,"mode":"compact","plain":true,"rich":false},
+  {"breaks":1,"expected":"a\r\n\r\nb","extra":"","input":"a\r\n\r\n\r\nb","keys":0,"links":true,"mode":"compact","plain":true,"rich":false},
+  {"breaks":0,"expected":"a\n    b\n\nc","extra":"","input":"a\n    b\n\nc","keys":0,"links":true,"mode":"compact","plain":true,"rich":false},
+  {"breaks":0,"expected":"a\n\n\nb\n","extra":"","input":"a\n\n\nb\n","keys":0,"links":true,"mode":"off","plain":true,"rich":false},
+  {"breaks":3,"expected":" a\n   b","extra":"","input":"\n a\n \t\n   b\n","keys":0,"links":true,"mode":"tight","plain":true,"rich":false},
+  {"breaks":1,"expected":"a  b","extra":"","input":"a  \nb","keys":0,"links":true,"mode":"compact","plain":true,"rich":false},
+  {"breaks":4,"expected":"天气很好。 Go home!","extra":"","input":"天气\n很好\n。\nGo  \n  home!","keys":0,"links":true,"mode":"single","plain":true,"rich":false},
+  {"breaks":1,"expected":"🌸 🌿","extra":"","input":"🌸\r\n🌿","keys":0,"links":true,"mode":"single","plain":true,"rich":false},
+  {"breaks":0,"expected":"https://e.cn?a=1&a=3#mark","extra":"","input":"https://e.cn?a=1&utm_source=a&spm=2&a=3#mark","keys":2,"links":true,"mode":"compact","plain":true,"rich":false},
+  {"breaks":0,"expected":"HTTPS://X.ORG/news","extra":"","input":"HTTPS://X.ORG/news?Utm_campaign=hello&SpM&gclid=","keys":3,"links":true,"mode":"compact","plain":true,"rich":false},
+  {"breaks":0,"expected":"www.x.cn/p#top","extra":"","input":"www.x.cn/p?spm=xx&fbclid=1#top","keys":2,"links":true,"mode":"compact","plain":true,"rich":false},
+  {"breaks":0,"expected":"https://e.org/#?spm=2","extra":"","input":"https://e.org/?utm_medium=x#?spm=2","keys":1,"links":true,"mode":"compact","plain":true,"rich":false},
+  {"breaks":0,"expected":"https://e.org/#page?utm_source=s","extra":"","input":"https://e.org/#page?utm_source=s","keys":0,"links":true,"mode":"compact","plain":true,"rich":false},
+  {"breaks":0,"expected":"https://e.org/?ref=ab+cd&n=%2B%2f&empty=&flag","extra":"","input":"https://e.org/?ref=ab+cd&%75tm_x=a&n=%2B%2f&empty=&flag","keys":1,"links":true,"mode":"compact","plain":true,"rich":false},
+  {"breaks":0,"expected":"看这里：https://例子.中国/你好。再看 https://b.io，完毕！","extra":"","input":"看这里：https://例子.中国/你好?spm=123。再看 https://b.io?gclid=3，完毕！","keys":2,"links":true,"mode":"compact","plain":true,"rich":false},
+  {"breaks":0,"expected":"[参考](https://a.com/wiki/Foo_(x)).","extra":"","input":"[参考](https://a.com/wiki/Foo_(x)?spm=hi).","keys":1,"links":true,"mode":"compact","plain":true,"rich":false},
+  {"breaks":0,"expected":"https://a.com/?x=hello(a)","extra":"","input":"https://a.com/?x=hello(a)&spm=1","keys":1,"links":true,"mode":"compact","plain":true,"rich":false},
+  {"breaks":0,"expected":"https://a.com?ref=1&from=2&source=3","extra":"","input":"https://a.com?ref=1&from=2&source=3","keys":0,"links":true,"mode":"compact","plain":true,"rich":false},
+  {"breaks":0,"expected":"https://a.com?a=1&spm=3&X-Amz-Signature=X","extra":"","input":"https://a.com?a=1&spm=3&X-Amz-Signature=X","keys":0,"links":true,"mode":"compact","plain":true,"rich":false},
+  {"breaks":0,"expected":"https://e.org?sig=x&utm_a=3","extra":"sig","input":"https://e.org?sig=x&utm_a=3","keys":0,"links":true,"mode":"compact","plain":true,"rich":false},
+  {"breaks":0,"expected":"https://a.com?spm=&id=2","extra":"","input":"https://a.com?spm=&id=2","keys":0,"links":false,"mode":"compact","plain":true,"rich":false},
+  {"breaks":0,"expected":"https://a.com?id=2","extra":"Debug， ref","input":"https://a.com?REF=1&id=2&debug=3","keys":2,"links":true,"mode":"compact","plain":true,"rich":false},
+  {"breaks":0,"expected":"mailto:a@b.com?utm_a=3","extra":"","input":"mailto:a@b.com?utm_a=3","keys":0,"links":true,"mode":"compact","plain":true,"rich":false},
+  {"breaks":0,"expected":"nothttps://b.com?utm_a=3","extra":"","input":"nothttps://b.com?utm_a=3","keys":0,"links":true,"mode":"compact","plain":true,"rich":false},
+  {"breaks":0,"expected":"https://e.net?next=https%3A%2F%2Fx.co%3Futm_a%3Db","extra":"","input":"https://e.net?next=https%3A%2F%2Fx.co%3Futm_a%3Db&spm=3","keys":1,"links":true,"mode":"compact","plain":true,"rich":false},
+  {"breaks":0,"expected":"a\n\n\nhttps://a.com?spm=2","extra":"","input":"a\n\n\nhttps://a.com?spm=2","keys":0,"links":true,"mode":"compact","plain":false,"rich":true},
+  {"breaks":1,"expected":"a\n\nhttps://a.com","extra":"","input":"a\n\n\nhttps://a.com?spm=2","keys":1,"links":true,"mode":"compact","plain":false,"rich":false},
+  {"breaks":1,"expected":"a\n\nhttps://a.com","extra":"","input":"a\n\n\nhttps://a.com?spm=2","keys":1,"links":true,"mode":"compact","plain":true,"rich":true},
+  {"breaks":0,"expected":"https://a.com?id=5,https://b.org/?id=1","extra":"","input":"https://a.com?id=5&utm_medium=x,https://b.org/?id=1&spm=3","keys":2,"links":true,"mode":"compact","plain":true,"rich":false},
+  {"breaks":0,"expected":"**https://a.com**。~~https://b.com~~","extra":"","input":"**https://a.com?spm=3**。~~https://b.com?utm_medium=share~~","keys":2,"links":true,"mode":"compact","plain":true,"rich":false},
+  {"breaks":0,"expected":"https://a.com?id=1&amp;k=%2F","extra":"","input":"https://a.com?utm_medium=x&amp;id=1&amp;spm=2&amp;k=%2F","keys":2,"links":true,"mode":"compact","plain":true,"rich":false},
+  {"breaks":0,"expected":"https://a.com?utm_medium=x&amp;sig=test","extra":"","input":"https://a.com?utm_medium=x&amp;sig=test","keys":0,"links":true,"mode":"compact","plain":true,"rich":false}
+]

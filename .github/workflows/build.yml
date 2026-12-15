@@ -1,0 +1,58 @@
+name: Build and test
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test text rules, isolated pasteboard and controller
+        run: make test snapshot
+      - name: Build macOS universal app and CLI
+        run: make universal cli
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ClipRinse-macOS
+          path: .build/ClipRinse-macOS-universal.zip
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Run shared text cases
+        run: dotnet run --project Windows/Tests -c Release
+      - name: Exercise Win32 clipboard on disposable VM
+        env:
+          CLIPRINSE_DISPOSABLE_RUNNER: '1'
+        run: dotnet run --project Windows/Integration -c Release
+      - name: Publish standalone Windows app
+        run: dotnet publish Windows/ClipRinse -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o .build/windows
+      - name: Check startup
+        shell: pwsh
+        run: |
+          $app = Start-Process -FilePath .build/windows/ClipRinse.exe -PassThru
+          try {
+            if (-not $app.WaitForInputIdle(45000)) { throw "Application didn't reach the message loop" }
+            Start-Sleep -Seconds 2
+            $app.Refresh()
+            if ($app.HasExited -or $app.MainWindowHandle -eq 0) { throw "Missing application window" }
+          } finally {
+            if (-not $app.HasExited) { Stop-Process -Id $app.Id }
+          }
+      - name: Package with runtime notices
+        run: python Scripts/WindowsPackage.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ClipRinse-Windows-x64
+          path: .build/ClipRinse-Windows-x64.zip
+          if-no-files-found: error
